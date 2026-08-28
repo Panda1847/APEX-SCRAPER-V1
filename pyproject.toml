@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apex-scraper"
+version = "2.0.0"
+description = "Authorized-lab web recon crawler: robots.txt aware, rate-limited, scope-locked, with fingerprinting, JS secret mining, stealth timing, resume, and diffing."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Michael Lastovich / NULLSEC" }]
+dependencies = [
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+]
+
+[project.optional-dependencies]
+render = ["playwright>=1.45"]
+speed = ["lxml>=5.0"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+apex-scraper = "apex_scraper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["apex_scraper*"]
